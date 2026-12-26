@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор уборки</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    .calc {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .calc h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #222;
+    }
+
+    .calc label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .calc input,
+    .calc select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .calc h3 {
+      margin-top: 24px;
+      margin-bottom: 0;
+      font-size: 20px;
+      color: #111;
+    }
+
+    #result {
+      color: #dd2476;
+      font-weight: bold;
+    }
+    .checkbox-item {
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: auto;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc">
+  <h2>Расчёт стоимости сайта</h2>
+
+  <label>Тип сайта:</label>
+  <select id="siteType">
+    <option value="3000">Одностраничный лендинг (от 3 000 ₽)</option>
+    <option value="6000">Сайт-визитка / портфолио (от 6 000 ₽)</option>
+    <option value="12000">Интернет-магазин (от 12 000 ₽)</option>
+  </select>
+
+  <br><br>
+
+  <label>Количество блоков / страниц: <b id="pagesCount">5</b></label>
+  <input type="range" id="pagesRange" min="1" max="15" value="5">
+
+  <br><br>
+
+  <label>Дополнительные опции:</label>
+  <div class="options">
+    <label class="checkbox-item">
+      <input type="checkbox" class="extra" value="1000" checked>
+      Адаптив под мобильные (+1 000 ₽)
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" class="extra" value="800">
+      Подключение формы заявок (+800 ₽)
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" class="extra" value="700">
+      Плавная анимация элементов (+700 ₽)
+    </label>
+  </div>
+
+  <h3>Примерная стоимость: <span id="result">6500</span> ₽</h3>
+</div>
+
+  <script>
+const siteType = document.getElementById('siteType');
+const pagesRange = document.getElementById('pagesRange');
+const pagesCount = document.getElementById('pagesCount');
+const resultSpan = document.getElementById('result');
+const checkboxes = document.querySelectorAll('.extra');
+
+function calculate() {
+  const pages = Number(pagesRange.value);
+  pagesCount.textContent = pages;
+
+  let total = Number(siteType.value) + (pages * 500);
+
+  checkboxes.forEach(function(item) {
+    if (item.checked) {
+      total += Number(item.value);
+    }
+  });
+
+  resultSpan.textContent = total;
+}
+
+siteType.addEventListener('change', calculate);
+pagesRange.addEventListener('input', calculate);
+
+checkboxes.forEach(function(item) {
+  item.addEventListener('change', calculate);
+});
+    
+  </script>
+
+
+</body>
+</html>
